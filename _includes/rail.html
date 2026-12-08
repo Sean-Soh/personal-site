@@ -1,6 +1,7 @@
 {%- comment -%}
   Horizontal card rail used on the home page.
-  Params: id, title, intro, items, kind, all_url, autoscroll (true = drifts sideways until the visitor interacts)
+  Params: id, title, intro, items, kind, all_url, autoscroll (true = drifts sideways until the visitor interacts),
+  empty (note shown instead of the rail when there are no items)
 {%- endcomment -%}
 <section class="section" id="{{ include.id }}" aria-labelledby="{{ include.id }}-title">
   <div class="wrap">
@@ -9,16 +10,22 @@
         <h2 id="{{ include.id }}-title">{{ include.title }}</h2>
         {%- if include.intro -%}<p class="muted">{{ include.intro }}</p>{%- endif -%}
       </div>
+      {%- if include.items.size > 0 -%}
       <div class="rail-controls">
         <button class="icon-btn" type="button" data-rail-prev aria-label="Scroll back">{% include icon.html name="arrow-left" %}</button>
         <button class="icon-btn" type="button" data-rail-next aria-label="Scroll forward">{% include icon.html name="arrow-right" %}</button>
         <a class="see-all" href="{{ include.all_url | relative_url }}">See all</a>
       </div>
+      {%- endif -%}
     </div>
+    {%- if include.items.size > 0 -%}
     <div class="rail" data-rail{% if include.autoscroll %} data-autoscroll{% endif %} tabindex="0" aria-label="{{ include.title }}">
     {%- for item in include.items -%}
       {% include card.html item=item kind=include.kind %}
     {%- endfor -%}
     </div>
+    {%- elsif include.empty -%}
+    <p class="empty-note">{{ include.empty }}</p>
+    {%- endif -%}
   </div>
 </section>
