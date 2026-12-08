@@ -151,6 +151,7 @@ p { margin: 0 0 1em; }
 .section { padding: clamp(1.75rem, 3.5vw, 2.75rem) 0; }
 .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 1.25rem; }
 .section-head p { margin: 0; }
+.empty-note { margin-top: 1rem; padding: 1.25rem 1.5rem; border: 1px dashed currentColor; border-radius: 12px; opacity: .6; }
 .rail-controls { display: flex; align-items: center; gap: .5rem; flex: none; }
 .see-all { margin-left: .5rem; font-weight: 500; font-size: .92rem; }
 

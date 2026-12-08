@@ -5,7 +5,7 @@ title: Projects
 <div class="wrap page">
   <header class="page-head">
     <h1>Projects</h1>
-    <p class="lede">Two decades across games, TV animation and film.</p>
+    <p class="lede">Two decades across games, TV animation, film and commercials.</p>
     <nav class="section-jump" aria-label="Project sections">
       {%- for sec in site.data.project_sections -%}
       <a class="chip" href="#{{ sec.id }}">{{ sec.title }}</a>
@@ -20,6 +20,9 @@ title: Projects
     <h2 id="{{ sec.id }}-title">{{ sec.title }}</h2>
     <p class="muted">{{ sec.intro }}</p>
     {%- assign main = items | where_exp: "i", "i.group == nil" -%}
+    {%- if items.size == 0 and sec.empty -%}
+    <p class="empty-note">{{ sec.empty }}</p>
+    {%- endif -%}
     <div class="tiles">
       {%- for item in main -%}{% include project-tile.html item=item %}{%- endfor -%}
     </div>
